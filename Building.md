@@ -27,7 +27,7 @@ cmake --install ~/SFML/build
 ```
 # Clone JKPS
 ```
-git clone https://github.com/zzahkaboom24/JKPS.git --branch main-sfml3+
+git clone https://github.com/zzahkaboom24/JKPS.git --branch main-sfml3
 ```
 # Configure
 ```
