@@ -2,7 +2,7 @@
 ## Windows
 - Install [MSYS2](https://www.msys2.org/), then open the MSYS2 MinGW64 shell and run:
   ```
-  pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-make git
+  pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make git
   ```
 ## Linux [Fedora 44]
 - Install the following dependencies:
