@@ -33,7 +33,7 @@ git clone https://github.com/zzahkaboom24/JKPS.git --branch main-sfml3 ~/JKPS
 ```
 cmake -S ~/JKPS -B ~/JKPS/build \
     -DCMAKE_BUILD_TYPE=Release \
-    -DSFML_DIR=~/SFML/install/lib/cmake/SFML \
+    -DSFML_DIR=~/SFML/install/lib64/cmake/SFML \
     -DSFML_STATIC_LIBRARIES=ON
 ```
 # Build
