@@ -15,7 +15,17 @@
 # Build SFML 3+ from source
 SFML 3+ is not yet in package repositories and must be built manually.
 
-**All commands below are run in the MSYS2 MinGW64 shell on Windows, or a regular terminal on Linux.**
+## Windows
+```
+git clone https://github.com/SFML/SFML.git "$(cygpath -m ~)/SFML"
+cmake -S "$(cygpath -m ~)/SFML" -B "$(cygpath -m ~)/SFML/build" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$(cygpath -m ~)/SFML/install" \
+    -DSFML_BUILD_EXAMPLES=OFF
+cmake --build "$(cygpath -m ~)/SFML/build" -j$(nproc)
+cmake --install "$(cygpath -m ~)/SFML/build"
+```
+## Linux [Fedora 44]
 ```
 git clone https://github.com/SFML/SFML.git ~/SFML
 cmake -S ~/SFML -B ~/SFML/build \
