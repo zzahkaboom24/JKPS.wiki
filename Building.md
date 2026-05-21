@@ -1,6 +1,6 @@
 # Prerequisites
 ## Windows
-- Install [MSYS2](https://www.msys2.org/), then open the MSYS2 MinGW64 shell and run:
+- Install [MSYS2](https://www.msys2.org/), then open the MSYS2 UCRT64 shell and run:
   ```
   pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make git
   ```
@@ -17,38 +17,37 @@ SFML 3+ is not yet in package repositories and must be built manually.
 
 ## Windows
 ```
-git clone https://github.com/SFML/SFML.git "$(cygpath -m ~)/SFML"
-cmake -S "$(cygpath -m ~)/SFML" -B "$(cygpath -m ~)/SFML/build" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX="$(cygpath -m ~)/SFML/install" \
-    -DSFML_BUILD_EXAMPLES=OFF
-cmake --build "$(cygpath -m ~)/SFML/build" -j$(nproc)
-cmake --install "$(cygpath -m ~)/SFML/build"
+HOME_DIR=$(cygpath -m ~)
 ```
 ## Linux [Fedora 44]
 ```
-git clone https://github.com/SFML/SFML.git ~/SFML
-cmake -S ~/SFML -B ~/SFML/build \
+HOME_DIR=$HOME
+```
+**All commands below are run in the MSYS2 MinGW64 shell on Windows, or a regular terminal on Linux.**
+```
+git clone https://github.com/SFML/SFML.git "$HOME_DIR/SFML"
+cmake -S "$HOME_DIR/SFML" -B "$HOME_DIR/SFML/build" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=~/SFML/install \
+    -DCMAKE_INSTALL_PREFIX="$HOME_DIR/SFML/install" \
     -DSFML_BUILD_EXAMPLES=OFF
-cmake --build ~/SFML/build -j$(nproc)
-cmake --install ~/SFML/build
+cmake --build "$HOME_DIR/SFML/build" -j$(nproc)
+cmake --install "$HOME_DIR/SFML/build"
 ```
 # Clone JKPS
 ```
-git clone https://github.com/zzahkaboom24/JKPS.git --branch main-sfml3 ~/JKPS
+git clone https://github.com/zzahkaboom24/JKPS.git --branch main-sfml3 "$HOME_DIR/JKPS"
 ```
 # Configure
 ```
-cmake -S ~/JKPS -B ~/JKPS/build \
+SFML_CMAKE=$(find "$HOME_DIR/SFML/install" -name "SFMLConfig.cmake" -printf "%h")
+cmake -S "$HOME_DIR/JKPS" -B "$HOME_DIR/JKPS/build" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DSFML_DIR=~/SFML/install/lib64/cmake/SFML \
+    -DSFML_DIR="$SFML_CMAKE" \
     -DSFML_STATIC_LIBRARIES=ON
 ```
 # Build
 ```
-cmake --build ~/JKPS/build -j$(nproc)
+cmake --build "$HOME_DIR/JKPS/build" -j$(nproc)
 ```
 The binary is at ~/JKPS/build/JKPS (Linux) or ~/JKPS/build/JKPS.exe (Windows).
 # Notes
