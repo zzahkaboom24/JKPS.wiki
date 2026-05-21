@@ -43,7 +43,8 @@ SFML_CMAKE=$(find "$HOME_DIR/SFML/install" -name "SFMLConfig.cmake" -printf "%h"
 cmake -S "$HOME_DIR/JKPS" -B "$HOME_DIR/JKPS/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DSFML_DIR="$SFML_CMAKE" \
-    -DSFML_STATIC_LIBRARIES=ON
+    -DSFML_STATIC_LIBRARIES=ON \
+    -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++"
 ```
 # Build
 ```
