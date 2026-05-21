@@ -2,11 +2,13 @@
 ## Windows
 - Install [MSYS2](https://www.msys2.org/), then open the MSYS2 UCRT64 shell and run:
   ```
+  HOME_DIR=$(cygpath -m ~)
   pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make git
   ```
 ## Linux [Fedora 44]
 - Install the following dependencies:
   ```
+  HOME_DIR=$HOME
   sudo dnf install cmake gcc-c++ git \
     libX11-devel libXrandr-devel libXcursor-devel libXi-devel \
     libXfixes-devel libXrender-devel libGL-devel \
@@ -14,15 +16,6 @@
   ```
 # Build SFML 3+ from source
 SFML 3+ is not yet in package repositories and must be built manually.
-
-## Windows
-```
-HOME_DIR=$(cygpath -m ~)
-```
-## Linux [Fedora 44]
-```
-HOME_DIR=$HOME
-```
 **All commands below are run in the MSYS2 MinGW64 shell on Windows, or a regular terminal on Linux.**
 ```
 git clone https://github.com/SFML/SFML.git "$HOME_DIR/SFML"
