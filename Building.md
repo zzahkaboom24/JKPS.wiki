@@ -16,6 +16,7 @@
   ```
 # Build SFML 3+ from source
 SFML 3+ is not yet in package repositories and must be built manually.
+
 **All commands below are run in the MSYS2 MinGW64 shell on Windows, or a regular terminal on Linux.**
 ```
 git clone https://github.com/SFML/SFML.git "$HOME_DIR/SFML"
@@ -36,8 +37,7 @@ SFML_CMAKE=$(find "$HOME_DIR/SFML/install" -name "SFMLConfig.cmake" -printf "%h"
 cmake -S "$HOME_DIR/JKPS" -B "$HOME_DIR/JKPS/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DSFML_DIR="$SFML_CMAKE" \
-    -DSFML_STATIC_LIBRARIES=ON \
-    -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,-Bdynamic,--no-whole-archive"
+    -DSFML_STATIC_LIBRARIES=ON
 ```
 # Build
 ```
