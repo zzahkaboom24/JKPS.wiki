@@ -44,7 +44,7 @@ cmake -S "$HOME_DIR/JKPS" -B "$HOME_DIR/JKPS/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DSFML_DIR="$SFML_CMAKE" \
     -DSFML_STATIC_LIBRARIES=ON \
-    -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++"
+    -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,-Bdynamic,--no-whole-archive"
 ```
 # Build
 ```
